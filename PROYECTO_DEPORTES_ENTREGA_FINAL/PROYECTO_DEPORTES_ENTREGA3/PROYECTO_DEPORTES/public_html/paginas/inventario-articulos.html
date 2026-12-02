@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Inventario de artículos deportivos con clases, búsqueda, ordenamiento burbuja y matrices en JavaScript.">
+    <meta name="keywords" content="inventario, articulos deportivos, clases, burbuja, arreglos">
+    <meta name="author" content="NEXO SPORT AQP">
+    <title>NEXO SPORT AQP - Inventario de artículos</title>
+    <link rel="icon" href="../imagenes/iconos/balon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/animaciones.css">
+    <link rel="stylesheet" href="../css/interactivo.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-raiz="../">
+
+    <!-- ===================== ENCABEZADO ===================== -->
+    <div id="encabezado">
+        <div id="logo">
+            <img src="../imagenes/LOGO.jpg" alt="Logo NEXO SPORT AQP">
+            <span class="nombre-marca">NEXO SPORT AQP</span>
+        </div>
+        <input type="checkbox" id="menu-check" class="menu-check" aria-label="Abrir menú">
+        <label for="menu-check" class="menu-boton" aria-hidden="true"><span></span><span></span><span></span></label>
+        <ul class="menu-principal">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="academias.html">Academias</a></li>
+                <li><a href="articulos-deportivos.html">Artículos</a></li>
+                <li><a href="entrenadores.html">Entrenadores</a></li>
+                <li><a href="torneos.html">Torneos</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="blog-deportes.html">Blog</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="reclamos.html">Reclamos</a></li>
+                <li class="submenu">
+                    <a href="#" class="submenu-toggle activo" aria-haspopup="true" aria-expanded="false">Interactivo &#9662;</a>
+                    <ul class="submenu-lista">
+                        <li><a href="calculadora-matricula.html">Calculadora de matrícula</a></li>
+                        <li><a href="inscripcion-interactiva.html">Asistente de inscripción</a></li>
+                        <li><a href="inventario-articulos.html" class="activo">Inventario de artículos</a></li>
+                        <li><a href="pizarra-entrenador.html">Pizarra del entrenador</a></li>
+                    </ul>
+                </li>
+        </ul>
+    </div>
+
+    <div class="anuncio"><p>Control de stock de la tienda deportiva &nbsp;|&nbsp; Alerta automática de stock bajo</p></div>
+
+    <!-- ===================== CUERPO ===================== -->
+    <div class="contenedor">
+        <h1 class="seccion-titulo titulo-izq">Inventario de artículos deportivos</h1>
+        <p class="intro">Administra el stock de la tienda: ingresa, busca, elimina y ordena los artículos deportivos.</p>
+
+        <div class="resumen">
+            <div class="dato"><strong id="res-articulos">0</strong>Artículos</div>
+            <div class="dato"><strong id="res-unidades">0</strong>Unidades en stock</div>
+            <div class="dato"><strong id="res-valor">S/ 0.00</strong>Valor del inventario</div>
+            <div class="dato"><strong id="res-bajo">0</strong>Con stock bajo (&lt; 5)</div>
+        </div>
+
+        <nav class="barra-herramientas" aria-label="Opciones del inventario">
+            <span class="titulo-barra">Opciones</span>
+            <button type="button" class="barra-icono" id="barra-icono" aria-label="Mostrar u ocultar opciones" aria-expanded="false" aria-controls="barra-botones">&#9776;</button>
+            <div class="barra-botones" id="barra-botones">
+                <button type="button" data-vista="ingresar" class="activo">Ingresar</button>
+                <button type="button" data-vista="buscar">Buscar</button>
+                <button type="button" data-vista="eliminar">Eliminar</button>
+                <button type="button" data-vista="ordenar">Ordenar</button>
+                <button type="button" data-vista="matriz">Ver tabla resumen</button>
+            </div>
+        </nav>
+
+        <div class="panel">
+            <section class="vista activa" id="vista-ingresar">
+                <h2>Ingresar artículo</h2>
+                <p class="nota">El artículo se agrega al final de la lista de inventario.</p>
+                <form class="formulario" id="form-ingresar" novalidate>
+                    <div class="fila-campos">
+                        <div><label for="in-codigo">Código</label><input type="text" id="in-codigo" placeholder="Ej: A006" maxlength="8"></div>
+                        <div><label for="in-nombre">Nombre</label><input type="text" id="in-nombre" placeholder="Ej: Rodilleras"></div>
+                        <div><label for="in-categoria">Categoría</label>
+                            <select id="in-categoria"><option>Balones</option><option>Zapatillas</option><option>Indumentaria</option><option>Accesorios</option></select></div>
+                        <div><label for="in-stock">Stock</label><input type="number" id="in-stock" min="0" placeholder="0"></div>
+                        <div><label for="in-precio">Precio (S/)</label><input type="number" id="in-precio" min="0" step="0.01" placeholder="0.00"></div>
+                    </div>
+                    <div class="acciones"><button type="submit" class="btn btn-interno">Guardar artículo</button></div>
+                </form>
+            </section>
+
+            <section class="vista" id="vista-buscar">
+                <h2>Buscar artículo</h2>
+                <form class="formulario" id="form-buscar" novalidate>
+                    <div class="fila-campos">
+                        <div><label for="bus-criterio">Buscar por</label>
+                            <select id="bus-criterio"><option value="codigo">Código</option><option value="nombre">Nombre</option></select></div>
+                        <div><label for="bus-texto">Dato</label><input type="text" id="bus-texto" placeholder="Ej: A003 o balón"></div>
+                    </div>
+                    <div class="acciones"><button type="submit" class="btn btn-interno">Buscar</button></div>
+                </form>
+            </section>
+
+            <section class="vista" id="vista-eliminar">
+                <h2>Eliminar artículo</h2>
+                <form class="formulario" id="form-eliminar" novalidate>
+                    <div class="fila-campos">
+                        <div><label for="el-codigo">Código del artículo</label><input type="text" id="el-codigo" placeholder="Ej: A002"></div>
+                    </div>
+                    <div class="acciones"><button type="submit" class="btn btn-interno">Eliminar</button></div>
+                </form>
+            </section>
+
+            <section class="vista" id="vista-ordenar">
+                <h2>Ordenar artículos</h2>
+                <p class="nota">La lista original se conserva y el resultado ordenado se muestra aparte.</p>
+                <form class="formulario" id="form-ordenar" novalidate>
+                    <div class="fila-campos">
+                        <div><label for="ord-criterio">Ordenar por</label>
+                            <select id="ord-criterio"><option value="codigo">Código</option><option value="nombre">Nombre</option><option value="precio">Precio</option><option value="stock">Stock</option></select></div>
+                        <div><label for="ord-sentido">Sentido</label>
+                            <select id="ord-sentido"><option value="asc">Ascendente</option><option value="desc">Descendente</option></select></div>
+                    </div>
+                    <div class="acciones"><button type="submit" class="btn btn-interno">Ordenar</button></div>
+                </form>
+            </section>
+
+            <section class="vista" id="vista-matriz">
+                <h2>Tabla resumen</h2>
+                <p class="nota">Cada fila es un artículo y cada columna un dato. Las filas en rojo tienen stock bajo.</p>
+                <div class="acciones"><button type="button" class="btn btn-interno" id="btn-matriz">Generar tabla</button></div>
+            </section>
+
+            <div class="resultado" id="resultado-inventario" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <!-- ===================== PIE DE PAGINA ===================== -->
+    <div id="pie-pagina">
+        <div class="pie-contenedor">
+            <div>
+                <h4>NEXO SPORT AQP</h4>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="academias.html">Academias</a></li>
+                    <li><a href="articulos-deportivos.html">Artículos</a></li>
+                    <li><a href="entrenadores.html">Entrenadores</a></li>
+                    <li><a href="torneos.html">Torneos</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="blog-deportes.html">Blog</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contacto</h4>
+                <ul>
+                    <li>Av. Ejército 123, Arequipa</li>
+                    <li>Telf: (054) 123-456</li>
+                    <li>nexosportaqp@gmail.com</li>
+                    <li><a href="contacto.html">Formulario de contacto</a></li>
+                    <li><a href="reclamos.html">Libro de reclamaciones</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Redes Sociales</h4>
+                <div class="redes">
+                    <a class="btn-social" href="https://www.facebook.com/">Facebook</a>
+                    <a class="btn-social" href="https://www.instagram.com/">Instagram</a>
+                    <a class="btn-social" href="https://www.youtube.com/">YouTube</a>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">© 2026 NEXO SPORT AQP - Todos los derechos reservados.</p>
+    </div>
+
+    <script src="../JAVA/general.js"></script>
+    <script src="../JAVA/inventario.js"></script>
+</body>
+</html>

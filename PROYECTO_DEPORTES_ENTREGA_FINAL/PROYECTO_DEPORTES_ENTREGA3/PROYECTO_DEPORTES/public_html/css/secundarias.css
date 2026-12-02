@@ -1,0 +1,46 @@
+/* Estilos de las páginas nuevas: Nosotros, Entrenadores, Torneos y Galería */
+
+/* ---------- Espacios para tus imágenes y videos ----------
+   Para usarlos, descomenta la etiqueta que está dentro del div. El recuadro punteado desaparece solo. */
+.espacio-imagen, .espacio-video { position: relative; display: grid; place-items: center; overflow: hidden; background: #e3ebe6; border: 2px dashed #9db7a9; border-radius: 10px; color: #5d7a6b; font-weight: 600; }
+.espacio-imagen { aspect-ratio: 4 / 3; }
+.espacio-video { aspect-ratio: 16 / 9; }
+.espacio-imagen::before { content: "Espacio para imagen"; }
+.espacio-video::before { content: "Espacio para video"; }
+.espacio-imagen:has(img)::before, .espacio-video:has(video)::before { content: none; }
+.espacio-imagen:has(img), .espacio-video:has(video) { border: 0; }
+.espacio-imagen img, .espacio-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Nosotros ---------- */
+.historia { display: grid; grid-template-columns: 3fr 2fr; gap: 25px; align-items: center; }
+.historia p { margin-bottom: 10px; }
+.valor { background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 22px; text-align: center; }
+.valor h3 { color: var(--verde); margin: 8px 0 6px; }
+.linea-tiempo { list-style: none; border-left: 4px solid var(--oro); margin: 20px 0 20px 10px; padding-left: 22px; }
+.linea-tiempo li { position: relative; margin-bottom: 18px; }
+.linea-tiempo li::before { content: ""; position: absolute; left: -33px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--verde2); border: 3px solid #fff; }
+.linea-tiempo strong { font-family: "Deporte", "Arial Narrow", Impact, sans-serif; font-size: 130%; color: var(--verde); }
+
+/* ---------- Entrenadores ---------- */
+.grid-entrenadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; margin: 20px 0; }
+.cara { display: flex; flex-direction: column; gap: 6px; padding: 14px; background: #fff; border: 1px solid var(--borde); border-radius: 12px; }
+.cara h3 { color: var(--verde); }
+.dorso { background: var(--verde); color: #fff; justify-content: center; }
+.dorso h3 { color: var(--oro); }
+.dorso ul { padding-left: 18px; }
+
+/* ---------- Torneos ---------- */
+.torneo { background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 20px; }
+.torneo h3 { color: var(--verde); margin: 8px 0; }
+.badge { display: inline-block; background: var(--oro); color: var(--verde); font-weight: 700; font-size: 85%; padding: 3px 14px; }
+.barra { height: 12px; background: #e3ebe6; border-radius: 10px; overflow: hidden; margin: 6px 0 12px; }
+.barra span { display: block; height: 100%; width: var(--v); background: var(--verde2); border-radius: 10px; }
+.cupos-40 { --v: 40%; } .cupos-65 { --v: 65%; } .cupos-85 { --v: 85%; }
+
+/* ---------- Galería (Grid con celdas de distinto tamaño) ---------- */
+.grid-galeria { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 170px; grid-auto-flow: dense; gap: 12px; margin: 20px 0; }
+.grid-galeria .espacio-imagen { aspect-ratio: auto; }
+.grid-galeria .ancha { grid-column: span 2; }
+.grid-galeria .alta { grid-row: span 2; }
+.grid-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin: 20px 0; }
+.grid-videos p { text-align: center; font-weight: 600; margin-top: 6px; }

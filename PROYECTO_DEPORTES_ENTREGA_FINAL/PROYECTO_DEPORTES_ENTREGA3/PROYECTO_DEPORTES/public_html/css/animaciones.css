@@ -1,0 +1,67 @@
+/* ANIMACIONES, TRANSICIONES Y TRANSFORMACIONES - CSS puro (sin Bootstrap ni rutas externas) */
+
+/* ---------- @keyframes (animaciones) ---------- */
+@keyframes deslizar-anuncio { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes entrar-izq { from { opacity: 0; transform: translateX(-70px) skewX(-8deg); } to { opacity: 1; transform: none; } }
+@keyframes pulso { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 210, 63, .7); } 50% { transform: scale(1.06); box-shadow: 0 0 0 12px rgba(255, 210, 63, 0); } }
+@keyframes flotar { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(4deg); } }
+@keyframes llenar-barra { from { width: 0; } }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ---------- Animaciones aplicadas ---------- */
+.anuncio p { animation: deslizar-anuncio 28s linear infinite; }
+.anuncio:hover p { animation-play-state: paused; }
+.banner-texto { animation: entrar-izq .9s ease-out both; }
+.banner-texto .btn { animation: pulso 2.4s ease-in-out 1.2s infinite; }
+.icono { animation: flotar 3.2s ease-in-out infinite; }
+.barra span { animation: llenar-barra 1.6s ease-out both; }
+
+/* ---------- Transiciones + Transformaciones ---------- */
+#logo img { transition: transform .8s; }
+#logo:hover img { transform: rotate(360deg) scale(1.1); }
+.valor, .torneo, .mini-tarjeta { transition: transform .3s, box-shadow .3s, border-color .3s; }
+.valor:hover, .torneo:hover, .mini-tarjeta:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: var(--sombra); border-color: var(--verde2); }
+.academia-item, .entrada-blog { transition: transform .3s, box-shadow .3s; }
+.academia-item:hover, .entrada-blog:hover { transform: translateX(8px); box-shadow: var(--sombra); }
+.badge { transform: skewX(-12deg); }
+table.tabla-productos img { transition: transform .4s; }
+table.tabla-productos img:hover { transform: scale(1.25) rotate(-3deg); }
+
+/* Tarjeta 3D que gira (transform-style y rotateY) */
+.flip { perspective: 900px; height: 360px; }
+.flip-inner { position: relative; width: 100%; height: 100%; transition: transform .7s; transform-style: preserve-3d; }
+.flip:hover .flip-inner, .flip:focus-within .flip-inner, .flip:focus .flip-inner { transform: rotateY(180deg); }
+.cara { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.dorso { transform: rotateY(180deg); }
+
+/* Galería: zoom al pasar el mouse */
+.grid-galeria .espacio-imagen img { transition: transform .5s; }
+.grid-galeria .espacio-imagen:hover img { transform: scale(1.12); }
+
+/* ===== ENTREGA 3: animaciones en todas las páginas (CSS puro) ===== */
+@keyframes aparecer { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes surgir { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+
+/* El título de cada página entra deslizándose y el contenido aparece en cascada */
+h1.seccion-titulo { animation: entrar-izq .8s ease-out backwards; }
+.intro { animation: aparecer .7s .15s ease-out backwards; }
+.contenedor > .panel, .contenedor > .panel-dos, .contenedor > .resumen, .contenedor > .barra-herramientas,
+.tarjeta, .torneo, .valor, .mini-tarjeta, .flip, .academia-item, .entrada-blog { animation: aparecer .7s .25s ease-out backwards; }
+.grid-3 > *:nth-child(2), .grid-4 > *:nth-child(2), .grid-entrenadores > *:nth-child(2) { animation-delay: .4s; }
+.grid-3 > *:nth-child(3), .grid-4 > *:nth-child(3), .grid-entrenadores > *:nth-child(3) { animation-delay: .55s; }
+.grid-4 > *:nth-child(4), .grid-entrenadores > *:nth-child(4) { animation-delay: .7s; }
+.contenedor > .panel:nth-of-type(2), .contenedor > .panel-dos { animation-delay: .4s; }
+.contenedor > .panel:nth-of-type(3) { animation-delay: .55s; }
+.resultado > *, .consola { animation: surgir .4s ease-out backwards; }
+
+/* Transiciones y transformaciones al interactuar */
+.panel { transition: box-shadow .3s, transform .3s; }
+.panel:hover { box-shadow: var(--sombra); transform: translateY(-3px); }
+.panel > h2::after { content: ""; display: block; width: 50px; height: 3px; margin-top: 4px; background: var(--oro); transition: width .4s; }
+.panel:hover > h2::after { width: 140px; }
+.acciones .btn:hover, .botonera .btn:hover { transform: translateY(-3px) scale(1.04); }
+.arbol p, .arbol li, .arbol a { transition: background-color .25s, transform .25s; }
+.arbol p:hover, .arbol li:hover, .arbol a:hover { transform: translateX(6px); }
+.dato strong { transition: transform .3s; }
+.dato:hover strong { transform: scale(1.15); }
+.barra-botones button:hover { transform: translateY(-2px); }

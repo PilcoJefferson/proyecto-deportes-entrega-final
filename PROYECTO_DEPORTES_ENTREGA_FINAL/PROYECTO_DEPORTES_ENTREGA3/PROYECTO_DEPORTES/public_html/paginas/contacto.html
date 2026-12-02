@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contáctanos: formulario de contacto, ubicación y datos de NEXO SPORT AQP.">
+    <meta name="keywords" content="contacto, formulario, ubicacion, telefono">
+    <meta name="author" content="NEXO SPORT AQP">
+    <title>NEXO SPORT AQP - Contacto</title>
+    <link rel="icon" href="../imagenes/iconos/balon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/animaciones.css">
+    <link rel="stylesheet" href="../css/contacto.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-raiz="../">
+
+    <div id="encabezado">
+        <div id="logo">
+            <img src="../imagenes/LOGO.jpg" alt="Logo NEXO SPORT AQP">
+            <span class="nombre-marca">NEXO SPORT AQP</span>
+        </div>
+        <input type="checkbox" id="menu-check" class="menu-check" aria-label="Abrir menú">
+        <label for="menu-check" class="menu-boton" aria-hidden="true"><span></span><span></span><span></span></label>
+        <ul class="menu-principal">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="academias.html">Academias</a></li>
+                <li><a href="articulos-deportivos.html">Artículos</a></li>
+                <li><a href="entrenadores.html">Entrenadores</a></li>
+                <li><a href="torneos.html">Torneos</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="blog-deportes.html">Blog</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html" class="activo">Contacto</a></li>
+                <li><a href="reclamos.html">Reclamos</a></li>
+                <li class="submenu">
+                    <a href="#" class="submenu-toggle" aria-haspopup="true" aria-expanded="false">Interactivo &#9662;</a>
+                    <ul class="submenu-lista">
+                        <li><a href="calculadora-matricula.html">Calculadora de matrícula</a></li>
+                        <li><a href="inscripcion-interactiva.html">Asistente de inscripción</a></li>
+                        <li><a href="inventario-articulos.html">Inventario de artículos</a></li>
+                        <li><a href="pizarra-entrenador.html">Pizarra del entrenador</a></li>
+                    </ul>
+                </li>
+        </ul>
+    </div>
+
+    <div class="anuncio"><p>Respondemos tu mensaje en menos de 24 horas hábiles</p></div>
+
+    <div class="contenedor">
+        <h1 class="seccion-titulo titulo-izq">Contáctanos</h1>
+
+        <div class="layout-2col">
+            <div class="col-contenido">
+                <form class="formulario" action="ejemplo.php" method="post">
+
+                    <fieldset>
+                        <legend>Datos Personales</legend>
+
+                        <p>Nombre</p>
+                        <input type="text" name="nombre" placeholder="Escribe tu nombre" required>
+
+                        <p>Apellidos</p>
+                        <input type="text" name="apellidos" placeholder="Escribe tus apellidos" required>
+
+                        <p>Email</p>
+                        <input type="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+
+                        <p>Teléfono</p>
+                        <input type="tel" name="telefono" placeholder="+51 9XX XXX XXX">
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Motivo de tu Consulta</legend>
+
+                        <p>Asunto</p>
+                        <select name="asunto">
+                            <option value="academias">Consulta sobre Academias</option>
+                            <option value="articulos">Consulta sobre Artículos Deportivos</option>
+                            <option value="cotizacion">Solicitar Cotización</option>
+                            <option value="otro">Otro</option>
+                        </select>
+
+                        <p>¿Cómo prefieres que te contactemos?</p>
+                        <input type="radio" name="via_contacto" value="email"> Correo electrónico
+                        <input type="radio" name="via_contacto" value="telefono"> Llamada telefónica
+                        <input type="radio" name="via_contacto" value="whatsapp"> WhatsApp
+
+                        <p>Mensaje</p>
+                        <textarea name="mensaje" placeholder="Escribe tu mensaje (máx. 300 caracteres)"></textarea>
+                    </fieldset>
+
+                    <p>
+                        <input type="checkbox" name="acepto_politica" required> Acepto la política de privacidad
+                    </p>
+
+                    <p>
+                        <input type="submit" value="Enviar mensaje">
+                        <input type="reset" value="Borrar">
+                    </p>
+                </form>
+            </div>
+
+            <div class="col-lateral">
+                <div class="info-contacto">
+                    <h3>Información de Contacto</h3>
+                    <ul>
+                        <li><strong>Dirección:</strong> Av. Ejército 123, Arequipa, Perú</li>
+                        <li><strong>Teléfono:</strong> (054) 123-456</li>
+                        <li><strong>Celular / WhatsApp:</strong> +51 987 654 321</li>
+                        <li><strong>Email:</strong> nexosportaqp@gmail.com</li>
+                        <li><strong>Horario:</strong> Lunes a Sábado, 7:00 am - 9:00 pm</li>
+                        <li><strong>Ahora:</strong> <span id="estado-atencion" class="estado">Consultando horario...</span></li>
+                    </ul>
+                </div>
+
+                <div class="info-contacto">
+                    <h3>Cómo llegar</h3>
+                    <!-- iFrame con mapa -->
+                    <iframe id="mapa-contacto"
+                        title="Ubicación NEXO SPORT AQP"
+                        width="100%"
+                        height="220"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=-71.5490%2C-16.4200%2C-71.5300%2C-16.4050&layer=mapnik">
+                    </iframe>
+                </div>
+
+                <div class="info-contacto">
+                    <h3>Síguenos</h3>
+                    <div class="redes">
+                        <a class="btn-social" href="https://www.facebook.com/">Facebook</a>
+                        <a class="btn-social" href="https://www.instagram.com/">Instagram</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="pie-pagina">
+        <div class="pie-contenedor">
+            <div>
+                <h4>NEXO SPORT AQP</h4>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="academias.html">Academias</a></li>
+                    <li><a href="articulos-deportivos.html">Artículos</a></li>
+                    <li><a href="entrenadores.html">Entrenadores</a></li>
+                    <li><a href="torneos.html">Torneos</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="blog-deportes.html">Blog</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contacto</h4>
+                <ul>
+                    <li>Av. Ejército 123, Arequipa</li>
+                    <li>Telf: (054) 123-456</li>
+                    <li>nexosportaqp@gmail.com</li>
+                    <li><a href="contacto.html">Formulario de contacto</a></li>
+                    <li><a href="reclamos.html">Libro de reclamaciones</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Redes Sociales</h4>
+                <div class="redes">
+                    <a class="btn-social" href="https://www.facebook.com/">Facebook</a>
+                    <a class="btn-social" href="https://www.instagram.com/">Instagram</a>
+                    <a class="btn-social" href="https://www.youtube.com/">YouTube</a>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">© 2026 NEXO SPORT AQP - Todos los derechos reservados.</p>
+    </div>
+
+    <script src="../JAVA/general.js"></script>
+    <script src="../JAVA/formularios.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/* Estilos exclusivos de la pagina de Libro de Reclamaciones */
+
+.aviso-legal {
+    background-color: #fff4d6;
+    border-left: 5px solid #ffd23f;
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    font-size: 90%;
+}
+
+form.formulario input[name="num_reclamo"] {
+    font-style: italic;
+}

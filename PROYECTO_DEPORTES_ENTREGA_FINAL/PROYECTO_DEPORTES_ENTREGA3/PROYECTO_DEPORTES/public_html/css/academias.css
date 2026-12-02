@@ -1,0 +1,34 @@
+/* Estilos exclusivos de la pagina de Academias */
+
+.academia-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid #d8dedb;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+.academia-item img {
+    width: 220px;
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+.academia-item .academia-texto {
+    flex: 1;
+    min-width: 250px;
+}
+
+.academia-item h3 {
+    color: #0a3d1f;
+    margin-bottom: 6px;
+}
+
+/* Selector de clase: columnas destacadas de la tabla de horarios */
+table.tabla-datos td.turno-tarde {
+    background-color: #fff4d6;
+}

@@ -1,0 +1,65 @@
+/* RESPONSIVE.CSS - Diseño adaptable con media queries (se carga al final en todas las páginas) */
+
+@media (min-width: 1400px) {
+    .contenedor, #pie-pagina .pie-contenedor { max-width: 1280px; }
+    .grid-galeria { grid-auto-rows: 200px; }
+}
+
+/* Tablet horizontal: el menú se convierte en botón hamburguesa (CSS + JavaScript) */
+@media (max-width: 1240px) {
+    #encabezado { position: relative; }
+    .menu-boton { display: flex; flex-direction: column; gap: 5px; padding: 8px; cursor: pointer; }
+    .menu-boton span { width: 28px; height: 3px; background: #fff; transition: transform .3s, opacity .3s; }
+    .menu-check { display: block; position: absolute; opacity: 0; pointer-events: none; }
+    .menu-principal { display: none; width: 100%; flex-direction: column; gap: 0; margin-top: 10px; }
+    #menu-check:checked ~ .menu-principal { display: flex; }
+    #menu-check:checked + .menu-boton span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    #menu-check:checked + .menu-boton span:nth-child(2) { opacity: 0; }
+    #menu-check:checked + .menu-boton span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    .menu-principal a { padding: 10px 6px; border-top: 1px solid #1c5a35; }
+    /* El submenú pasa a ser una lista desplegable dentro del menú vertical */
+    .submenu-lista { position: static; min-width: 0; border: 0; border-left: 4px solid var(--oro); border-radius: 0; box-shadow: none; margin-left: 10px; }
+    .submenu-lista a { padding-left: 14px; }
+}
+
+/* Tablet vertical */
+@media (max-width: 900px) {
+    .layout-2col, .historia { grid-template-columns: 1fr; }
+    .grid-galeria { grid-template-columns: repeat(2, 1fr); }
+    #banner-principal .banner-texto { margin: 0 4%; }
+    .academia-item:hover, .entrada-blog:hover { transform: none; }
+}
+
+/* Celular grande */
+@media (max-width: 700px) {
+    .nombre-marca { font-size: 125%; }
+    h1.seccion-titulo { font-size: 180%; }
+    table.tabla-datos { display: block; overflow-x: auto; white-space: nowrap; }
+    form.formulario { padding: 15px; }
+    .grid-videos { grid-template-columns: 1fr; }
+}
+
+/* Celular pequeño */
+@media (max-width: 480px) {
+    .contenedor { padding: 18px 12px; }
+    .grid-galeria { grid-template-columns: 1fr; grid-auto-rows: 200px; }
+    .grid-galeria .ancha { grid-column: auto; }
+    .btn { display: block; text-align: center; margin-right: 0; }
+    .flip { height: 390px; }
+    .ventana-fondo { padding: 8px; align-items: end; }
+    .ventana { max-height: 92vh; border-radius: 12px 12px 0 0; }
+    .ventana-pie .btn { width: 100%; text-align: center; }
+    .ayuda-boton { padding: 10px 16px; }
+    .academia-item .academia-texto, .entrada-blog .entrada-texto { min-width: 0; }
+}
+
+/* Imágenes: en pantallas de alta densidad o muy anchas el banner se ajusta */
+@media (orientation: landscape) and (max-height: 500px) {
+    #banner-principal img { height: 300px; }
+    #encabezado { position: relative; }
+}
+
+@media print {
+    #encabezado, .anuncio, #pie-pagina { display: none; }
+    body { background: #fff; }
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simula la matrícula y mensualidades de las academias de NEXO SPORT AQP con JavaScript.">
+    <meta name="keywords" content="calculadora, matricula, mensualidad, javascript, operadores">
+    <meta name="author" content="NEXO SPORT AQP">
+    <title>NEXO SPORT AQP - Calculadora de matrícula</title>
+    <link rel="icon" href="../imagenes/iconos/balon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/animaciones.css">
+    <link rel="stylesheet" href="../css/interactivo.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-raiz="../">
+
+    <!-- ===================== ENCABEZADO ===================== -->
+    <div id="encabezado">
+        <div id="logo">
+            <img src="../imagenes/LOGO.jpg" alt="Logo NEXO SPORT AQP">
+            <span class="nombre-marca">NEXO SPORT AQP</span>
+        </div>
+        <input type="checkbox" id="menu-check" class="menu-check" aria-label="Abrir menú">
+        <label for="menu-check" class="menu-boton" aria-hidden="true"><span></span><span></span><span></span></label>
+        <ul class="menu-principal">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="academias.html">Academias</a></li>
+                <li><a href="articulos-deportivos.html">Artículos</a></li>
+                <li><a href="entrenadores.html">Entrenadores</a></li>
+                <li><a href="torneos.html">Torneos</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="blog-deportes.html">Blog</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="reclamos.html">Reclamos</a></li>
+                <li class="submenu">
+                    <a href="#" class="submenu-toggle activo" aria-haspopup="true" aria-expanded="false">Interactivo &#9662;</a>
+                    <ul class="submenu-lista">
+                        <li><a href="calculadora-matricula.html" class="activo">Calculadora de matrícula</a></li>
+                        <li><a href="inscripcion-interactiva.html">Asistente de inscripción</a></li>
+                        <li><a href="inventario-articulos.html">Inventario de artículos</a></li>
+                        <li><a href="pizarra-entrenador.html">Pizarra del entrenador</a></li>
+                    </ul>
+                </li>
+        </ul>
+    </div>
+
+    <div class="anuncio"><p>Calcula tu matrícula al instante &nbsp;|&nbsp; Promoción del mes: 20% de descuento en la matrícula</p></div>
+
+    <!-- ===================== CUERPO ===================== -->
+    <div class="contenedor">
+        <h1 class="seccion-titulo titulo-izq">Calculadora de matrícula y mensualidades</h1>
+        <p class="intro">Simula cuánto pagarías por una academia de NEXO SPORT AQP: elige disciplina, nivel y duración, y mira el detalle de tu pago al instante.</p>
+
+        <div class="panel-dos">
+            <div class="panel">
+                <h2>1. Simulador de matrícula</h2>
+                <p class="nota">Elige tu academia, nivel y duración. Marca los descuentos que te correspondan.</p>
+                <form class="formulario" id="form-matricula" novalidate>
+                    <div class="fila-campos">
+                        <div>
+                            <label for="academia">Academia</label>
+                            <select id="academia"></select>
+                        </div>
+                        <div>
+                            <label for="nivel">Nivel</label>
+                            <select id="nivel"></select>
+                        </div>
+                        <div>
+                            <label for="meses">Meses</label>
+                            <input type="number" id="meses" min="1" max="12" value="3">
+                        </div>
+                        <div>
+                            <label for="cuotas">Cuotas</label>
+                            <input type="number" id="cuotas" min="1" max="12" value="3">
+                        </div>
+                    </div>
+                    <label class="check"><input type="checkbox" id="hermanos"> Tengo un hermano inscrito (10% dscto.)</label>
+                    <label class="check"><input type="checkbox" id="adelantado"> Pago adelantado (5% dscto.)</label>
+                    <label class="check"><input type="checkbox" id="promo"> Promoción del mes (20% dscto. en matrícula)</label>
+                    <div class="acciones">
+                        <button type="submit" class="btn btn-interno">Calcular</button>
+                        <button type="button" class="btn btn-externo" id="btn-limpiar">Limpiar</button>
+                    </div>
+                </form>
+                <div class="resultado" id="resultado-matricula" aria-live="polite"></div>
+            </div>
+
+            <div class="panel">
+                <h2>2. Calculadora de números</h2>
+                <p class="nota">Escribe dos números y mira el resultado de sumar, restar, multiplicar y más.</p>
+                <form class="formulario" id="form-operadores" novalidate>
+                    <div class="fila-campos">
+                        <div>
+                            <label for="num-a">Número A</label>
+                            <input type="number" id="num-a" value="17" step="any">
+                        </div>
+                        <div>
+                            <label for="num-b">Número B</label>
+                            <input type="number" id="num-b" value="5" step="any">
+                        </div>
+                    </div>
+                    <div class="acciones">
+                        <button type="submit" class="btn btn-interno">Operar</button>
+                    </div>
+                </form>
+                <div class="resultado" id="resultado-operadores" aria-live="polite"></div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>3. Tarifas mensuales</h2>
+            <p class="nota">Precio mensual por academia y nivel, en soles (S/).</p>
+            <div class="tabla-scroll" id="tabla-tarifas"></div>
+        </div>
+
+        <div class="panel">
+            <h2>4. Ficha del club</h2>
+            <p class="nota">Datos generales de NEXO SPORT AQP.</p>
+            <div class="tabla-scroll" id="tabla-tipos"></div>
+        </div>
+
+        <div class="franja-cta">
+            <p>¿Ya sabes cuánto pagarás? Da el siguiente paso.</p>
+            <a href="inscripcion-interactiva.html" class="btn btn-interno">Inscribirme ahora</a>
+            <a href="contacto.html" class="btn btn-externo">Consultar por mensaje</a>
+        </div>
+    </div>
+
+    <!-- ===================== PIE DE PAGINA ===================== -->
+    <div id="pie-pagina">
+        <div class="pie-contenedor">
+            <div>
+                <h4>NEXO SPORT AQP</h4>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="academias.html">Academias</a></li>
+                    <li><a href="articulos-deportivos.html">Artículos</a></li>
+                    <li><a href="entrenadores.html">Entrenadores</a></li>
+                    <li><a href="torneos.html">Torneos</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="blog-deportes.html">Blog</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contacto</h4>
+                <ul>
+                    <li>Av. Ejército 123, Arequipa</li>
+                    <li>Telf: (054) 123-456</li>
+                    <li>nexosportaqp@gmail.com</li>
+                    <li><a href="contacto.html">Formulario de contacto</a></li>
+                    <li><a href="reclamos.html">Libro de reclamaciones</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Redes Sociales</h4>
+                <div class="redes">
+                    <a class="btn-social" href="https://www.facebook.com/">Facebook</a>
+                    <a class="btn-social" href="https://www.instagram.com/">Instagram</a>
+                    <a class="btn-social" href="https://www.youtube.com/">YouTube</a>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">© 2026 NEXO SPORT AQP - Todos los derechos reservados.</p>
+    </div>
+
+    <script src="../JAVA/general.js"></script>
+    <script src="../JAVA/matricula.js"></script>
+</body>
+</html>

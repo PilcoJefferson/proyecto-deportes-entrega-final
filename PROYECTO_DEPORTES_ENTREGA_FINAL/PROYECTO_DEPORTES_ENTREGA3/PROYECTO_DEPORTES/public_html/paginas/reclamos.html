@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Libro de reclamaciones de NEXO SPORT AQP.">
+    <meta name="keywords" content="libro de reclamaciones, reclamo, queja, clientes">
+    <meta name="author" content="NEXO SPORT AQP">
+    <title>NEXO SPORT AQP - Libro de Reclamaciones</title>
+    <link rel="icon" href="../imagenes/iconos/balon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/animaciones.css">
+    <link rel="stylesheet" href="../css/reclamos.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-raiz="../">
+
+    <div id="encabezado">
+        <div id="logo">
+            <img src="../imagenes/LOGO.jpg" alt="Logo NEXO SPORT AQP">
+            <span class="nombre-marca">NEXO SPORT AQP</span>
+        </div>
+        <input type="checkbox" id="menu-check" class="menu-check" aria-label="Abrir menú">
+        <label for="menu-check" class="menu-boton" aria-hidden="true"><span></span><span></span><span></span></label>
+        <ul class="menu-principal">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="academias.html">Academias</a></li>
+                <li><a href="articulos-deportivos.html">Artículos</a></li>
+                <li><a href="entrenadores.html">Entrenadores</a></li>
+                <li><a href="torneos.html">Torneos</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="blog-deportes.html">Blog</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="reclamos.html" class="activo">Reclamos</a></li>
+                <li class="submenu">
+                    <a href="#" class="submenu-toggle" aria-haspopup="true" aria-expanded="false">Interactivo &#9662;</a>
+                    <ul class="submenu-lista">
+                        <li><a href="calculadora-matricula.html">Calculadora de matrícula</a></li>
+                        <li><a href="inscripcion-interactiva.html">Asistente de inscripción</a></li>
+                        <li><a href="inventario-articulos.html">Inventario de artículos</a></li>
+                        <li><a href="pizarra-entrenador.html">Pizarra del entrenador</a></li>
+                    </ul>
+                </li>
+        </ul>
+    </div>
+
+    <div class="anuncio"><p>Tu opinión nos ayuda a mejorar &nbsp;|&nbsp; Respuesta al reclamo en un máximo de 30 días calendario</p></div>
+
+    <div class="contenedor">
+        <h1 class="seccion-titulo titulo-izq">Libro de Reclamaciones</h1>
+
+        <p class="aviso-legal">
+            Conforme a lo establecido en el Código de Protección y Defensa del Consumidor, este establecimiento
+            cuenta con un Libro de Reclamaciones a tu disposición. Completa el siguiente formulario con tus datos
+            y el detalle de tu reclamo o queja.
+        </p>
+
+        <form class="formulario form-ancho" action="ejemplo.php" method="post">
+
+            <fieldset>
+                <legend>Datos del Cliente</legend>
+
+                <p>N° de Reclamo (autogenerado)</p>
+                <input type="text" name="num_reclamo" value="RC-000123" disabled>
+
+                <p>Nombres</p>
+                <input type="text" name="nombres" placeholder="Ingresa tus nombres" required>
+
+                <p>Apellidos</p>
+                <input type="text" name="apellidos" placeholder="Ingresa tus apellidos" required>
+
+                <p>DNI</p>
+                <input type="text" name="dni" placeholder="Ingresa tu DNI" required>
+
+                <p>Dirección</p>
+                <input type="text" name="direccion" placeholder="Ingresa tu dirección">
+
+                <p>Distrito</p>
+                <input type="text" name="distrito" placeholder="Ingresa tu distrito">
+
+                <p>Email</p>
+                <input type="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+
+                <p>Teléfono</p>
+                <input type="tel" name="telefono" placeholder="+51 9XX XXX XXX">
+            </fieldset>
+
+            <fieldset>
+                <legend>Detalle del Reclamo</legend>
+
+                <p>Tipo</p>
+                <input type="radio" name="tipo" value="reclamo" required> Reclamo
+                <input type="radio" name="tipo" value="queja" required> Queja
+
+                <p>Servicio o producto relacionado</p>
+                <select name="servicio">
+                    <option value="academia_basquet">Academia de Básquet</option>
+                    <option value="academia_futbol">Academia de Fútbol</option>
+                    <option value="academia_aerobicos">Academia de Aeróbicos</option>
+                    <option value="articulos_deportivos">Compra de Artículos Deportivos</option>
+                    <option value="otro">Otro</option>
+                </select>
+
+                <p>Fecha del incidente</p>
+                <input type="date" name="fecha_incidente">
+
+                <p>Monto reclamado (si aplica, en soles)</p>
+                <input type="number" name="monto" min="0" placeholder="0.00">
+
+                <p>Descripción del reclamo</p>
+                <textarea name="descripcion" placeholder="Describe brevemente lo sucedido (máx. 300 caracteres)" required></textarea>
+
+                <p>Pedido del consumidor</p>
+                <textarea name="pedido" placeholder="¿Qué solución esperas?"></textarea>
+            </fieldset>
+
+            <p>
+                <input type="checkbox" name="declaracion" required> Declaro que la información brindada es verdadera
+            </p>
+
+            <p>
+                <input type="submit" value="Enviar reclamo">
+                <input type="reset" value="Borrar">
+            </p>
+        </form>
+    </div>
+    
+    <div id="pie-pagina">
+        <div class="pie-contenedor">
+            <div>
+                <h4>NEXO SPORT AQP</h4>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="academias.html">Academias</a></li>
+                    <li><a href="articulos-deportivos.html">Artículos</a></li>
+                    <li><a href="entrenadores.html">Entrenadores</a></li>
+                    <li><a href="torneos.html">Torneos</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="blog-deportes.html">Blog</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contacto</h4>
+                <ul>
+                    <li>Av. Ejército 123, Arequipa</li>
+                    <li>Telf: (054) 123-456</li>
+                    <li>nexosportaqp@gmail.com</li>
+                    <li><a href="contacto.html">Formulario de contacto</a></li>
+                    <li><a href="reclamos.html">Libro de reclamaciones</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Redes Sociales</h4>
+                <div class="redes">
+                    <a class="btn-social" href="https://www.facebook.com/">Facebook</a>
+                    <a class="btn-social" href="https://www.instagram.com/">Instagram</a>
+                    <a class="btn-social" href="https://www.youtube.com/">YouTube</a>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">© 2026 NEXO SPORT AQP - Todos los derechos reservados.</p>
+    </div>
+
+    <script src="../JAVA/general.js"></script>
+    <script src="../JAVA/formularios.js"></script>
+</body>
+</html>

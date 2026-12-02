@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Inscríbete a las academias de NEXO SPORT AQP con un asistente interactivo en JavaScript.">
+    <meta name="keywords" content="inscripcion, academias, prompt, confirm, alert, estructuras de control">
+    <meta name="author" content="NEXO SPORT AQP">
+    <title>NEXO SPORT AQP - Asistente de inscripción</title>
+    <link rel="icon" href="../imagenes/iconos/balon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/animaciones.css">
+    <link rel="stylesheet" href="../css/interactivo.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-raiz="../">
+
+    <!-- ===================== ENCABEZADO ===================== -->
+    <div id="encabezado">
+        <div id="logo">
+            <img src="../imagenes/LOGO.jpg" alt="Logo NEXO SPORT AQP">
+            <span class="nombre-marca">NEXO SPORT AQP</span>
+        </div>
+        <input type="checkbox" id="menu-check" class="menu-check" aria-label="Abrir menú">
+        <label for="menu-check" class="menu-boton" aria-hidden="true"><span></span><span></span><span></span></label>
+        <ul class="menu-principal">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="academias.html">Academias</a></li>
+                <li><a href="articulos-deportivos.html">Artículos</a></li>
+                <li><a href="entrenadores.html">Entrenadores</a></li>
+                <li><a href="torneos.html">Torneos</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="blog-deportes.html">Blog</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="reclamos.html">Reclamos</a></li>
+                <li class="submenu">
+                    <a href="#" class="submenu-toggle activo" aria-haspopup="true" aria-expanded="false">Interactivo &#9662;</a>
+                    <ul class="submenu-lista">
+                        <li><a href="calculadora-matricula.html">Calculadora de matrícula</a></li>
+                        <li><a href="inscripcion-interactiva.html" class="activo">Asistente de inscripción</a></li>
+                        <li><a href="inventario-articulos.html">Inventario de artículos</a></li>
+                        <li><a href="pizarra-entrenador.html">Pizarra del entrenador</a></li>
+                    </ul>
+                </li>
+        </ul>
+    </div>
+
+    <div class="anuncio"><p>Inscripciones abiertas para Básquet, Fútbol y Aeróbicos</p></div>
+
+    <!-- ===================== CUERPO ===================== -->
+    <div class="contenedor">
+        <h1 class="seccion-titulo titulo-izq">Asistente de inscripción</h1>
+        <p class="intro">Inscribe deportistas, genera un plan de entrenamiento y controla la asistencia. El asistente te hará preguntas en cuadros de diálogo.</p>
+
+        <div class="panel">
+            <h2>1. Inscribir a un deportista</h2>
+            <p class="nota">Se te pedirán el nombre, la edad y la academia. La categoría se calcula sola y al final debes confirmar.</p>
+            <div class="acciones">
+                <button type="button" class="btn btn-interno" id="btn-inscribir">Iniciar inscripción</button>
+                <button type="button" class="btn btn-externo" id="btn-vaciar">Vaciar lista</button>
+            </div>
+            <div class="resultado" id="resultado-inscripcion" aria-live="polite"></div>
+        </div>
+
+        <div class="panel-dos">
+            <div class="panel">
+                <h2>2. Plan de entrenamiento</h2>
+                <p class="nota">Elige cuántas semanas durará tu plan: la intensidad aumenta poco a poco.</p>
+                <div class="acciones">
+                    <button type="button" class="btn btn-interno" id="btn-plan">Generar plan</button>
+                </div>
+                <div class="resultado" id="resultado-plan" aria-live="polite"></div>
+            </div>
+
+            <div class="panel">
+                <h2>3. Control de asistencia</h2>
+                <p class="nota">Ingresa cuántos deportistas asistieron cada día. Escribe 0 o cancela para terminar.</p>
+                <div class="acciones">
+                    <button type="button" class="btn btn-interno" id="btn-asistencia">Registrar asistencia</button>
+                </div>
+                <div class="resultado" id="resultado-asistencia" aria-live="polite"></div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>4. ¿Cómo funciona?</h2>
+            <ul class="lista-pasos">
+                <li><strong>Inscripción:</strong> responde las preguntas y confirma tus datos.</li>
+                <li><strong>Categoría:</strong> se asigna automáticamente según la edad.</li>
+                <li><strong>Academia y cuota:</strong> elige Básquet, Fútbol o Aeróbicos.</li>
+                <li><strong>Plan semanal:</strong> sesiones, minutos e intensidad por semana.</li>
+                <li><strong>Asistencia:</strong> promedio y día de mayor asistencia.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ===================== PIE DE PAGINA ===================== -->
+    <div id="pie-pagina">
+        <div class="pie-contenedor">
+            <div>
+                <h4>NEXO SPORT AQP</h4>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="academias.html">Academias</a></li>
+                    <li><a href="articulos-deportivos.html">Artículos</a></li>
+                    <li><a href="entrenadores.html">Entrenadores</a></li>
+                    <li><a href="torneos.html">Torneos</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="blog-deportes.html">Blog</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contacto</h4>
+                <ul>
+                    <li>Av. Ejército 123, Arequipa</li>
+                    <li>Telf: (054) 123-456</li>
+                    <li>nexosportaqp@gmail.com</li>
+                    <li><a href="contacto.html">Formulario de contacto</a></li>
+                    <li><a href="reclamos.html">Libro de reclamaciones</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Redes Sociales</h4>
+                <div class="redes">
+                    <a class="btn-social" href="https://www.facebook.com/">Facebook</a>
+                    <a class="btn-social" href="https://www.instagram.com/">Instagram</a>
+                    <a class="btn-social" href="https://www.youtube.com/">YouTube</a>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">© 2026 NEXO SPORT AQP - Todos los derechos reservados.</p>
+    </div>
+
+    <script src="../JAVA/general.js"></script>
+    <script src="../JAVA/inscripcion.js"></script>
+</body>
+</html>

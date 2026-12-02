@@ -1,0 +1,39 @@
+/* Estilos exclusivos de la pagina de Blog */
+
+.entrada-blog {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    background-color: #ffffff;
+    border: 1px solid #d8dedb;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+.entrada-blog img {
+    width: 230px;
+    max-width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.entrada-blog .entrada-texto {
+    flex: 1;
+    min-width: 250px;
+}
+
+.entrada-blog h2 {
+    color: #0a3d1f;
+}
+
+.entrada-blog .fecha {
+    font-size: 85%;
+    color: #6c756f;
+    margin-bottom: 6px;
+}
+
+/* Selector de atributo: categorias en la barra lateral */
+.barra-lateral a[href^="#"] {
+    display: block;
+}

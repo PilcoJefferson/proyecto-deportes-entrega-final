@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Arma tu plantilla, revisa la ficha de un jugador y prueba los avisos del club NEXO SPORT AQP.">
+    <meta name="keywords" content="plantilla, jugadores, entrenador, avisos, deportes">
+    <meta name="author" content="NEXO SPORT AQP">
+    <title>NEXO SPORT AQP - Pizarra del entrenador</title>
+    <link rel="icon" href="../imagenes/iconos/balon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/animaciones.css">
+    <link rel="stylesheet" href="../css/interactivo.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-raiz="../">
+
+    <!-- ===================== ENCABEZADO ===================== -->
+    <div id="encabezado">
+        <div id="logo">
+            <img src="../imagenes/LOGO.jpg" alt="Logo NEXO SPORT AQP">
+            <span class="nombre-marca">NEXO SPORT AQP</span>
+        </div>
+        <input type="checkbox" id="menu-check" class="menu-check" aria-label="Abrir menú">
+        <label for="menu-check" class="menu-boton" aria-hidden="true"><span></span><span></span><span></span></label>
+        <ul class="menu-principal">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="academias.html">Academias</a></li>
+                <li><a href="articulos-deportivos.html">Artículos</a></li>
+                <li><a href="entrenadores.html">Entrenadores</a></li>
+                <li><a href="torneos.html">Torneos</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="blog-deportes.html">Blog</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="reclamos.html">Reclamos</a></li>
+                <li class="submenu">
+                    <a href="#" class="submenu-toggle activo" aria-haspopup="true" aria-expanded="false">Interactivo &#9662;</a>
+                    <ul class="submenu-lista">
+                        <li><a href="calculadora-matricula.html">Calculadora de matrícula</a></li>
+                        <li><a href="inscripcion-interactiva.html">Asistente de inscripción</a></li>
+                        <li><a href="inventario-articulos.html">Inventario de artículos</a></li>
+                        <li><a href="pizarra-entrenador.html" class="activo">Pizarra del entrenador</a></li>
+                    </ul>
+                </li>
+        </ul>
+    </div>
+
+    <div class="anuncio"><p>Arma tu plantilla, revisa la ficha de tu jugador y prueba los avisos del club</p></div>
+
+    <!-- ===================== CUERPO ===================== -->
+    <div class="contenedor">
+        <h1 class="seccion-titulo titulo-izq">Pizarra del entrenador</h1>
+        <p class="intro">Organiza tu equipo como un verdadero entrenador: revisa quién juega al lado de quién, edita la ficha de un jugador y prueba los avisos del club.</p>
+
+        <div class="panel">
+            <h2>1. Conoce a tu plantilla</h2>
+            <p class="nota">Haz clic en un jugador para ver su grupo y sus compañeros. Haz clic en el borde de un grupo (por ejemplo, Delanteros) para ver a su primero, su último o a todos sus integrantes.</p>
+            <div class="leyenda"><span class="l-ref">Seleccionado</span><span class="l-dest">Resultado</span></div>
+            <div class="arbol" id="arbol">
+                <div id="grupo1" data-titulo="Delanteros">
+                    <p>Luis Cáceres</p>
+                    <p>Marta Quispe</p>
+                    <p>Diego Ramos</p>
+                </div>
+                <ol id="lista" data-titulo="Reservas">
+                    <li>Ana Torres</li>
+                    <li>Pedro Huamán</li>
+                    <li>Sofía Mamani</li>
+                    <li>Jorge Ccori</li>
+                </ol>
+                <div id="grupo2" data-titulo="Cuerpo técnico">
+                    <a href="#">Entrenador</a>
+                    <a href="#">Preparador físico</a>
+                    <a href="#">Médico deportivo</a>
+                </div>
+            </div>
+            <div class="botonera" id="botonera-nav">
+                <button type="button" class="btn btn-interno" data-prop="parentElement">Su grupo</button>
+                <button type="button" class="btn btn-interno" data-prop="firstElementChild">Primero del grupo</button>
+                <button type="button" class="btn btn-interno" data-prop="lastElementChild">Último del grupo</button>
+                <button type="button" class="btn btn-interno" data-prop="previousElementSibling">Compañero anterior</button>
+                <button type="button" class="btn btn-interno" data-prop="nextElementSibling">Compañero siguiente</button>
+                <button type="button" class="btn btn-externo" data-prop="children">Todo el grupo</button>
+                <button type="button" class="btn btn-externo" id="btn-limpiar-nav">Quitar marcas</button>
+            </div>
+            <div class="consola" id="log-nav" aria-live="polite"></div>
+        </div>
+
+        <div class="panel-dos">
+            <div class="panel">
+                <h2>2. Ficha del jugador</h2>
+                <p class="nota">Cambia el nombre del jugador y activa o desactiva el enlace que lleva al inicio.</p>
+                <div class="demo-atributos">
+                    <a href="../index.html" id="enlace-demo" target="_self">Ir al inicio</a>
+                    <input type="text" id="entrada-demo" value="Sin nombre" placeholder="Nombre del jugador" aria-label="Nombre del jugador">
+                </div>
+                <div class="botonera" id="botonera-attr">
+                    <button type="button" class="btn btn-interno" data-accion="leer">Ver a dónde lleva el enlace</button>
+                    <button type="button" class="btn btn-interno" data-accion="tiene">¿El nombre lleva enlace?</button>
+                    <button type="button" class="btn btn-interno" data-accion="cambiar">Cambiar nombre del jugador</button>
+                    <button type="button" class="btn btn-interno" data-accion="quitar">Desactivar el enlace</button>
+                    <button type="button" class="btn btn-externo" data-accion="restaurar">Restaurar</button>
+                </div>
+                <div class="consola" id="log-attr" aria-live="polite"></div>
+            </div>
+
+            <div class="panel">
+                <h2>3. Camisetas y marcador</h2>
+                <p class="nota">Pinta las camisetas, cambia los colores y mueve u oculta a los participantes.</p>
+                <div class="demo-estilos" id="demo-estilos">
+                    <p>Equipo local</p>
+                    <p>Equipo visitante</p>
+                    <p>Árbitro</p>
+                </div>
+                <div class="botonera" id="botonera-estilos">
+                    <button type="button" class="btn btn-interno" data-estilo="colorear">Pintar camisetas</button>
+                    <button type="button" class="btn btn-interno" data-estilo="fondo">Cambiar fondo</button>
+                    <button type="button" class="btn btn-interno" data-estilo="texto">Cambiar color del texto</button>
+                    <button type="button" class="btn btn-interno" data-estilo="margen">Separar líneas</button>
+                    <button type="button" class="btn btn-interno" data-estilo="ocultar">Ocultar al árbitro</button>
+                    <button type="button" class="btn btn-interno" data-estilo="invisible">Hacer invisible al visitante</button>
+                    <button type="button" class="btn btn-externo" data-estilo="restaurar">Restaurar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>4. Avisos del club</h2>
+            <p class="nota">Los avisos se adaptan al tamaño de tu pantalla. Ciérralos con la X, con la tecla Esc o haciendo clic afuera.</p>
+            <div class="botonera" id="botonera-ventanas">
+                <button type="button" class="btn btn-interno" data-ventana="info">Aviso del club</button>
+                <button type="button" class="btn btn-interno" data-ventana="confirmar">Aviso con opciones</button>
+                <button type="button" class="btn btn-interno" data-ventana="emergente">Ventana emergente</button>
+                <button type="button" class="btn btn-externo" data-ventana="pantalla">Pantalla completa (activar / salir)</button>
+            </div>
+            <div class="consola" id="log-ventanas" aria-live="polite"></div>
+        </div>
+
+        <div class="panel">
+            <h2>5. Tu pantalla y tu navegador</h2>
+            <p class="nota">Información de tu pantalla y de esta página. Cambia el tamaño de la ventana y observa cómo se actualiza.</p>
+            <div class="tabla-scroll" id="tabla-navegador"></div>
+        </div>
+
+        <div class="franja-cta">
+            <p>¿Listo para unirte a un equipo?</p>
+            <a href="academias.html" class="btn btn-interno">Ver academias</a>
+            <a href="inscripcion-interactiva.html" class="btn btn-externo">Inscribirme</a>
+        </div>
+
+    </div>
+
+    <!-- ===================== PIE DE PAGINA ===================== -->
+    <div id="pie-pagina">
+        <div class="pie-contenedor">
+            <div>
+                <h4>NEXO SPORT AQP</h4>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="academias.html">Academias</a></li>
+                    <li><a href="articulos-deportivos.html">Artículos</a></li>
+                    <li><a href="entrenadores.html">Entrenadores</a></li>
+                    <li><a href="torneos.html">Torneos</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="blog-deportes.html">Blog</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contacto</h4>
+                <ul>
+                    <li>Av. Ejército 123, Arequipa</li>
+                    <li>Telf: (054) 123-456</li>
+                    <li>nexosportaqp@gmail.com</li>
+                    <li><a href="contacto.html">Formulario de contacto</a></li>
+                    <li><a href="reclamos.html">Libro de reclamaciones</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Redes Sociales</h4>
+                <div class="redes">
+                    <a class="btn-social" href="https://www.facebook.com/">Facebook</a>
+                    <a class="btn-social" href="https://www.instagram.com/">Instagram</a>
+                    <a class="btn-social" href="https://www.youtube.com/">YouTube</a>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">© 2026 NEXO SPORT AQP - Todos los derechos reservados.</p>
+    </div>
+
+    <script src="../JAVA/general.js"></script>
+    <script src="../JAVA/dom.js"></script>
+</body>
+</html>
